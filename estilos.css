@@ -1,0 +1,266 @@
+/* -----------------------------------------
+   ESTILOS GENERALES – TEMA COLORIDO
+   ----------------------------------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #7dd3fc, #a7f3d0, #fde68a);
+    background-size: 400% 400%;
+    animation: fondoAnimado 10s ease infinite;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Fondo animado pastel */
+@keyframes fondoAnimado {
+    0% { background-position: 0 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+/* Contenedor principal del juego */
+#contenedorJuego {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffffd2;
+    border: 4px solid #60a5fa;
+    color: #374151;
+    padding: 20px 30px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* -----------------------------------------
+   CABECERA
+   ----------------------------------------- */
+
+#cabeceraJuego {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#cabeceraJuego h1 {
+    margin: 0;
+    font-size: 34px;
+    color: #1d4ed8;
+    font-weight: bold;
+    text-shadow: 0 0 8px #93c5fd;
+}
+
+.subtitulo {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #2563eb;
+}
+
+/* -----------------------------------------
+   PANTALLA DE INICIO
+   ----------------------------------------- */
+
+#seccionNombre {
+    text-align: center;
+    margin-top: 10px;
+    padding: 15px 10px 20px;
+    border-radius: 12px;
+    background: #dbeafe;
+    border: 3px solid #93c5fd;
+}
+
+#nombreJugador {
+    padding: 6px 12px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 2px solid #60a5fa;
+    margin-top: 6px;
+    margin-bottom: 10px;
+    width: 220px;
+    background: white;
+}
+
+/* Botones estilo videojuego */
+button {
+    padding: 10px 18px;
+    margin: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 2px solid #1d4ed8;
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    color: white;
+    font-weight: bold;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59,130,246,0.6);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* -----------------------------------------
+   PANEL DEL DADO Y PANEL INFO
+   ----------------------------------------- */
+
+#panelSuperior {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#panelDado {
+    text-align: center;
+}
+
+#imgDado {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 10px;
+    border: 3px solid #3b82f6;
+    box-shadow: 0 0 12px rgba(0,0,0,0.3);
+}
+
+/* Animación dado */
+#imgDado.dado-rodando {
+    animation: girarDado 0.3s linear infinite;
+}
+
+@keyframes girarDado {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* Panel informativo */
+#panelInfo {
+    background: #fef9c3;
+    border: 3px solid #facc15;
+    padding: 10px;
+    border-radius: 12px;
+    min-width: 220px;
+}
+
+/* -----------------------------------------
+   TABLERO RETRO COLORIDO
+   ----------------------------------------- */
+
+#contenedorTablero {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+}
+
+#tablaJuego {
+    border-collapse: collapse;
+    background: #93c5fd;
+    box-shadow: 0 0 18px rgba(30,58,138,0.4);
+    border: 4px solid #3b82f6;
+}
+
+/* Cada celda */
+#tablaJuego td {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #1e3a8a;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Suelo */
+.celda-suelo {
+    background-image: url("img/suelo.png");
+}
+
+/* Héroe */
+.celda-heroe {
+    background-image: url("img/heroe.png");
+    animation: heroeBrilla 1s ease-in-out infinite alternate;
+}
+
+@keyframes heroeBrilla {
+    0% { transform: scale(1); filter: brightness(1); }
+    100% { transform: scale(1.08); filter: brightness(1.2); }
+}
+
+/* Cofre */
+.celda-cofre {
+    background-image: url("img/cofre.png");
+}
+
+/* Movibles brillantes */
+.movible {
+    box-shadow: inset 0 0 0 3px red, 0 0 10px yellow;
+    animation: movibleGlow 0.8s ease-in-out infinite alternate;
+    cursor: pointer;
+}
+
+@keyframes movibleGlow {
+    0% { box-shadow: inset 0 0 0 3px red, 0 0 6px orange; }
+    100% { box-shadow: inset 0 0 0 3px orange, 0 0 10px yellow; }
+}
+
+/* -----------------------------------------
+   MODALES COLORIDOS (VICTORIA / RANKING)
+   ----------------------------------------- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    background: rgba(255,255,255,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.oculto {
+    display: none;
+}
+
+.modal-contenido {
+    background: #ffffff;
+    border: 4px solid #facc15;
+    padding: 20px;
+    width: 380px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 22px rgba(0,0,0,0.3);
+}
+
+.modal-contenido h2 {
+    color: #ca8a04;
+    font-size: 26px;
+    text-shadow: 0 0 6px #facc15;
+}
+
+#tablaRanking {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#tablaRanking th {
+    background: #fde047;
+    border: 1px solid #f59e0b;
+    padding: 6px;
+}
+
+#tablaRanking td {
+    border: 1px solid #facc15;
+    padding: 4px;
+}

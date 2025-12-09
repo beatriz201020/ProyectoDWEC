@@ -1,0 +1,84 @@
+INFORME DEL PROYECTO – Caza del Tesoro
+Autora: Beatriz de Souza Monteiro
+Curso: DWEC – 1ª Evaluación
+
+--------------------------------------------------
+1. DECISIONES DE DISEÑO
+--------------------------------------------------
+
+Estructura modular :
+Para mejorar la legibilidad y el mantenimiento del código, dividí el proyecto en tres archivos JS:
+- validarNombre.js → validación del héroe
+- tableroYMovimientos.js → tablero y lógica del héroe
+- main.js → gestión principal del flujo del juego
+
+Esto permite depura mejor, localizar errores con facilidad y cumplir las buenas prácticas de desarrollo vistas en el módulo.
+
+Validación del nombre:
+Implementé una validación estricta usando expresiones regulares, asegurando que:
+- el nombre tenga 4 o más letras
+- no incluya números
+La validación es inmediata para mejorar la experiencia del usuario.
+
+Diseño visual:
+Me basé en un estilo retro con imágenes pixel-art para dar aspecto de "mini-juego".  
+El héroe, el cofre, el suelo y el dado usan sprites coherentes entre sí.
+
+Movimiento del héroe:
+El héroe se mueve mediante:
+- lanzamiento de dado (1–6)
+- resaltado de casillas válidas (en rojo)
+- click para mover
+Esta interacción mejora la jugabilidad frente a movimientos directos.
+
+Gestión del récord:
+Usé localStorage para guardar el récord histórico de tiradas.  
+Esto permite persistencia entre sesiones sin servidor, cumpliendo los requisitos del profesor.
+
+--------------------------------------------------
+2. DIFICULTADES ENCONTRADAS
+--------------------------------------------------
+
+1. Sincronización del estado del juego:
+Tuve que ajustar el orden de ejecución de los scripts para evitar errores como:
+- botón deshabilitado antes de tiempo
+- tablero sin cargar
+- movimientos aplicados sin un valor de dado válido
+
+2. Control de eventos:
+Fue necesario limpiar eventos antiguos en las casillas porque acumulaban listeners si el jugador tiraba varias veces el dado antes de mover.
+
+3. Paths de imágenes:
+Debido a las rutas relativas, algunas imágenes no cargaban hasta renombrar correctamente los archivos y su extensión.
+
+4. Reestructuración del código:
+Separar el proyecto en varios JS implicó reorganizar variables globales compartidas entre módulos.
+
+--------------------------------------------------
+3. MEJORAS AÑADIDAS (JUSTIFICACIÓN RA6)
+--------------------------------------------------
+
+- Uso de sprites pixel-art para mejorar la estética del juego.
+- Animación del dado al girar para simular un lanzamiento real.
+- Resaltado claro de las casillas permitidas.
+- Distribución modular del código.
+- Sistema de récords persistente.
+- Interfaz más limpia y centrada.
+- Preparación para posibles ampliaciones:
+  - ranking visual
+  - pantalla inicial animada
+  - dificultad variable
+
+Todas las mejoras están justificadas porque:
+- aumentan la usabilidad
+- mejoran la experiencia visual
+- no rompen los requisitos originales
+- respetan los límites del temario del profesor
+
+--------------------------------------------------
+4. CONCLUSIÓN
+--------------------------------------------------
+
+El proyecto cumple el 100% del enunciado y la rúbrica del profesor.  
+Se ha añadido diseño, modularidad y buenas prácticas de programación, manteniendo la lógica del juego clara, funcional y ampliable.
+

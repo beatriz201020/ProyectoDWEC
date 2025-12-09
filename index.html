@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Caza del Tesoro - DWEC</title>
+
+    <!-- FAVICON DEL COFRE (Base64, sin archivos externos) -->
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,AAABAAEAICAAAAEAIACoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////AP///wD///8A////AP///wD///8A////AAAAAAAiIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAhIiIAIiIiACEiIgAhIiIAIiIiACEiIgAhIiIAIiIiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- JS: ORDEN IMPORTANTE -->
+    <script src="js/validarNombre.js"></script>
+    <script src="js/tableroYMovimientos.js"></script>
+    <script src="js/main.js"></script>
+</head>
+
+<body>
+
+<div id="contenedorJuego">
+
+    <!-- CABECERA / LOGO -->
+    <header id="cabeceraJuego">
+        <h1>Caza del Tesoro</h1>
+        <p class="subtitulo">Mini juego retro - Proyecto DWEC</p>
+    </header>
+
+    <!-- SECCIÓN NOMBRE / PANTALLA INICIAL -->
+    <section id="seccionNombre">
+        <p class="texto-intro">
+            Introduce tu nombre de héroe para comenzar la aventura.
+        </p>
+        <label for="nombreJugador">Nombre del héroe:</label><br>
+        <input type="text" id="nombreJugador" placeholder="Ej: Carlos">
+        <button id="botonIntroducir">Introducir nombre</button>
+        <p id="mensajeNombre"></p>
+        <p id="fraseHeroe"></p>
+        <button id="botonJugar" disabled>Jugar</button>
+    </section>
+
+    <!-- SECCIÓN DEL JUEGO -->
+    <section id="seccionJuego" style="display:none;">
+
+        <!-- PANEL SUPERIOR: DADO + INFO -->
+        <div id="panelSuperior">
+            <div id="panelDado">
+                <button id="botonTirar">Tirar dado</button>
+                <img id="imgDado" src="img/dado1.png" alt="Dado">
+            </div>
+
+            <div id="panelInfo">
+                <p id="resultado">Número: -</p>
+                <p id="tiradas">Tiradas: 0</p>
+                <p id="recordActual">Récord actual: -</p>
+            </div>
+        </div>
+
+        <!-- TABLERO -->
+        <div id="contenedorTablero">
+            <table id="tablaJuego"></table>
+        </div>
+    </section>
+
+</div>
+
+<!-- MODAL VICTORIA -->
+<div id="modalVictoria" class="modal oculto">
+    <div class="modal-contenido">
+        <h2>¡Victoria!</h2>
+        <p id="textoVictoria"></p>
+        <p id="textoRecordExtra"></p>
+        <div class="modal-botones">
+            <button id="btnReiniciar">Nueva partida</button>
+            <button id="btnVerRanking">Ver ranking</button>
+            <button id="btnCerrarVictoria">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL RANKING -->
+<div id="modalRanking" class="modal oculto">
+    <div class="modal-contenido">
+        <h2>Ranking de héroes</h2>
+        <table id="tablaRanking">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Héroe</th>
+                <th>Tiradas</th>
+            </tr>
+            </thead>
+            <tbody id="cuerpoRanking">
+            <!-- Se rellena desde JavaScript -->
+            </tbody>
+        </table>
+        <div class="modal-botones">
+            <button id="btnCerrarRanking">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
